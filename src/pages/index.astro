@@ -1,11 +1,272 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
+import Header from '../components/header.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const collections = [
+  {
+    sku: 'AG-DIN-01',
+    name: 'Solid Teak Slab Dining Table',
+    category: 'Indoor Dining',
+    spec: 'Grade A Perhutani Teak · Live Edge · 240 × 100 cm',
+    image: '/images/catalog-dining.webp',
+  },
+  {
+    sku: 'AG-LOU-04',
+    name: 'Javanese Rattan & Teak Lounge Chair',
+    category: 'Living & Hospitality',
+    spec: 'Kiln-Dried Teak · Natural Cane Weave · Matte Oil',
+    image: '/images/catalog-lounge.webp',
+  },
+  {
+    sku: 'AG-OUT-07',
+    name: 'Bantul Heritage Garden Bench',
+    category: 'Outdoor Living',
+    spec: 'Weather-Resistant Teak · Mortise & Tenon Joinery',
+    image: '/images/catalog-outdoor.webp',
+  },
+  {
+    sku: 'AG-CRF-12',
+    name: 'Carved Root Teak Console',
+    category: 'Furnicraft & Accent',
+    spec: 'Reclaimed Teak Root · Hand-Finished · One-of-a-Kind',
+    image: '/images/catalog-console.webp',
+  },
+];
+
+const strengths = [
+  {
+    icon: 'forest',
+    title: 'Certified Sustainable Teak',
+    desc: 'Sourced exclusively from legal, kiln-dried Javanese teak with SVLK/V-Legal export compliance.',
+  },
+  {
+    icon: 'handyman',
+    title: 'Master Artisan Joinery',
+    desc: 'Built by seasoned Bantul woodworkers using traditional mortise-and-tenon construction for generational durability.',
+  },
+  {
+    icon: 'public',
+    title: 'Global B2B Export Ready',
+    desc: 'Custom OEM/ODM specs, container-load consolidation (20ft/40ft HC), and full fumigation documentation.',
+  },
+];
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="CV. Alas Gembol — Luxury Javanese Teak & Furnicraft">
+  <Header />
+
+  <main class="flex-1">
+    <!-- Hero Section (Full Background Image) -->
+    <section
+      id="home"
+      class="relative min-h-[82vh] md:min-h-[88vh] flex items-center overflow-hidden"
+    >
+      <img
+        src="/images/hero-teak.webp"
+        alt="Architectural Javanese teak sanctuary by CV. Alas Gembol"
+        class="absolute inset-0 w-full h-full object-cover object-center"
+        loading="eager"
+      />
+      <div
+        class="absolute inset-0 bg-gradient-to-r from-[#1F1B15]/85 via-[#1F1B15]/60 to-[#1F1B15]/35"
+      ></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto w-full px-gutter-md md:px-gutter-xl py-section-lg">
+        <div class="max-w-2xl flex flex-col items-start">
+          <span class="font-label text-[11px] md:text-label-sm uppercase tracking-[0.15em] text-[#EAE1D6]/90 mb-gutter-md">
+            Javanese Teak &amp; Furnicraft · Export Since 2000
+          </span>
+
+          <h1 class="font-display text-[38px] sm:text-[48px] md:text-[56px] lg:text-[64px] leading-[1.1] tracking-tight text-white">
+            Architectural Teak<br />for Quiet Sanctuaries
+          </h1>
+
+          <p class="mt-gutter-lg font-body text-body-md md:text-body-lg text-[#EAE1D6]/90 max-w-xl leading-relaxed">
+            Hand-finished solid teak, monolithic suar consoles, and sculpted root-burl vessels crafted in Yogyakarta for luxury resorts, boutique villas, and global hospitality buyers.
+          </p>
+
+          <div class="mt-gutter-xl flex flex-wrap items-center gap-gutter-md">
+            <a
+              href="#collections"
+              class="px-gutter-lg py-gutter-md bg-light-primary text-white font-label text-label-sm md:text-label-lg uppercase tracking-wider rounded-sm hover:bg-light-primary-container transition-colors inline-flex items-center gap-gutter-sm"
+            >
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+              <span>Explore Collection</span>
+            </a>
+            <a
+              href="#contact"
+              class="px-gutter-lg py-gutter-md border border-white/60 text-white font-label text-label-sm md:text-label-lg uppercase tracking-wider rounded-sm hover:bg-white/10 transition-colors"
+            >
+              Inquire for Hospitality
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Pillars -->
+    <section id="about" class="bg-light-surface-container-low border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-section-sm grid grid-cols-1 md:grid-cols-3 gap-gutter-xl">
+        {strengths.map((item) => (
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="material-symbols-outlined text-[28px] text-light-secondary">
+              {item.icon}
+            </span>
+            <h2 class="font-title text-title-lg text-light-primary">{item.title}</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant leading-relaxed">
+              {item.desc}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Featured Collections -->
+    <section id="collections" class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-section-lg">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl pb-gutter-md border-b border-light-outline-variant">
+        <div>
+          <span class="font-mono text-mono-sm uppercase tracking-widest text-light-secondary">
+            Curated Catalog
+          </span>
+          <h2 class="font-headline text-[32px] md:text-[40px] leading-tight text-light-primary mt-gutter-xs">
+            Signature Collections
+          </h2>
+        </div>
+        <a
+          href="#contact"
+          class="font-label text-label-lg text-light-primary hover:text-light-secondary inline-flex items-center gap-gutter-xs transition-colors"
+        >
+          <span>Inquire Custom Sizing</span>
+          <span class="material-symbols-outlined text-[18px]">north_east</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+        {collections.map((product) => (
+          <article class="group flex flex-col bg-light-surface-container-lowest border border-light-outline-variant rounded-sm overflow-hidden hover:border-light-primary transition-colors">
+            <div class="aspect-[4/5] bg-light-surface-container overflow-hidden">
+              <img
+                src={product.image}
+                alt={product.name}
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                loading="lazy"
+              />
+            </div>
+            <div class="p-gutter-md flex flex-col flex-1 justify-between gap-gutter-sm">
+              <div>
+                <div class="flex items-center justify-between gap-gutter-sm mb-gutter-xs">
+                  <span class="font-mono text-mono-sm text-light-secondary">{product.sku}</span>
+                  <span class="font-label text-[11px] uppercase tracking-wider text-light-on-surface-variant">
+                    {product.category}
+                  </span>
+                </div>
+                <h3 class="font-title text-title-md text-light-primary">{product.name}</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">
+                  {product.spec}
+                </p>
+              </div>
+              <a
+                href={`#contact?sku=${product.sku}`}
+                class="mt-gutter-sm pt-gutter-sm border-t border-light-outline-variant font-label text-label-sm uppercase text-light-primary flex items-center justify-between hover:text-light-secondary transition-colors"
+              >
+                <span>Request Quote</span>
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Craftsmanship Story -->
+    <section id="craftsmanship" class="bg-light-primary text-light-on-primary">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-6">
+          <div class="aspect-[16/10] rounded-sm overflow-hidden border border-light-primary-container bg-light-primary-container">
+            <img
+              src="/images/workshop-craft.webp"
+              alt="CV. Alas Gembol artisan woodworking workshop in Bantul"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
+          </div>
+        </div>
+        <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+          <span class="font-mono text-mono-sm uppercase tracking-widest text-light-on-primary-container">
+            The Workshop
+          </span>
+          <h2 class="font-headline text-[32px] md:text-[40px] leading-tight">
+            Crafted by Hand in the Heart of Bantul
+          </h2>
+          <p class="font-body text-body-lg text-light-on-primary-container leading-relaxed">
+            Every plank is carefully selected, kiln-dried to international moisture standards (8–12%), and shaped by artisans who honor decades of Javanese woodworking tradition—ready to endure any climate worldwide.
+          </p>
+          <div class="grid grid-cols-3 gap-gutter-md pt-gutter-md border-t border-light-primary-container mt-gutter-sm">
+            <div>
+              <p class="font-display text-[28px] md:text-[34px]">8–12%</p>
+              <p class="font-label text-label-sm uppercase text-light-on-primary-container">Moisture Content</p>
+            </div>
+            <div>
+              <p class="font-display text-[28px] md:text-[34px]">SVLK</p>
+              <p class="font-label text-label-sm uppercase text-light-on-primary-container">Export Certified</p>
+            </div>
+            <div>
+              <p class="font-display text-[28px] md:text-[34px]">OEM</p>
+              <p class="font-label text-label-sm uppercase text-light-on-primary-container">Custom Designs</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / Export Inquiry -->
+    <section id="contact" class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-section-lg">
+      <div class="bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-lg md:p-section-sm grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+          <span class="font-mono text-mono-sm uppercase tracking-widest text-light-secondary">
+            B2B &amp; Wholesale Inquiries
+          </span>
+          <h2 class="font-headline text-[30px] md:text-[36px] leading-tight text-light-primary">
+            Ready to Source Direct from Our Workshop?
+          </h2>
+          <p class="font-body text-body-lg text-light-on-surface-variant max-w-xl">
+            Share your project specs, target container volume, or preferred SKU codes. Our export team will respond with pricing and production lead times.
+          </p>
+        </div>
+        <div class="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-gutter-md">
+          <a
+            href="https://wa.me/6281234567890"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-gutter-lg py-gutter-md bg-light-primary text-light-on-primary font-label text-label-lg rounded-sm hover:bg-light-primary-container transition-colors inline-flex items-center justify-center gap-gutter-sm"
+          >
+            <span class="material-symbols-outlined text-[20px]">chat</span>
+            <span>WhatsApp Export Team</span>
+          </a>
+          <a
+            href="mailto:info@alasgembol.com"
+            class="px-gutter-lg py-gutter-md border border-light-outline text-light-primary font-label text-label-lg rounded-sm hover:bg-light-surface-container transition-colors inline-flex items-center justify-center gap-gutter-sm"
+          >
+            <span class="material-symbols-outlined text-[20px]">mail</span>
+            <span>info@alasgembol.com</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-light-surface-container border-t border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md text-center sm:text-left">
+      <div>
+        <p class="font-display text-title-md text-light-primary">CV. Alas Gembol</p>
+        <p class="font-body text-body-md text-light-on-surface-variant">
+          Luxury Javanese Teak &amp; Furnicraft · Bantul, Yogyakarta, Indonesia
+        </p>
+      </div>
+      <p class="font-mono text-mono-sm text-light-on-surface-variant">
+        &copy; {new Date().getFullYear()} CV. Alas Gembol. All rights reserved.
+      </p>
+    </div>
+  </footer>
 </Layout>

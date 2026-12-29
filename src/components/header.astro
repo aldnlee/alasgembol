@@ -1,0 +1,113 @@
+---
+const navLinks = [
+  { label: 'Collections', href: '#collections' },
+  { label: 'Craftsmanship', href: '#craftsmanship' },
+  { label: 'About', href: '#about' },
+];
+---
+
+<header class="sticky top-0 z-30 bg-light-surface/95 backdrop-blur-sm border-b border-light-outline-variant">
+  <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-lg">
+    <!-- Brand Logo -->
+    <a
+      href="#home"
+      class="flex items-center gap-gutter-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-sm shrink-0"
+    >
+      <div class="w-10 h-10 rounded-sm overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest shrink-0">
+        <img
+          src="/images/logo.png"
+          alt="CV. Alas Gembol Logo"
+          class="w-full h-full object-cover"
+          loading="eager"
+        />
+      </div>
+      <div class="flex flex-col">
+        <span class="font-display text-title-lg text-light-primary leading-tight">
+          CV. Alas Gembol
+        </span>
+        <span class="font-label text-[11px] uppercase text-light-secondary tracking-wider">
+          Javanese Teak &amp; Furnicraft
+        </span>
+      </div>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="hidden md:flex items-center gap-gutter-lg font-label text-label-lg text-light-on-surface">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class="hover:text-light-primary transition-colors py-1"
+        >
+          {link.label}
+        </a>
+      ))}
+      <a
+        href="#contact"
+        class="px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary rounded-sm hover:bg-light-primary-container transition-colors"
+      >
+        Contact
+      </a>
+    </nav>
+
+    <!-- Mobile Menu Toggle Button -->
+    <button
+      id="mobile-menu-btn"
+      type="button"
+      aria-label="Toggle navigation menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      class="md:hidden p-gutter-sm text-light-primary hover:bg-light-surface-container rounded-sm transition-colors inline-flex items-center justify-center"
+    >
+      <span id="menu-icon-open" class="material-symbols-outlined text-[24px]">menu</span>
+      <span id="menu-icon-close" class="material-symbols-outlined text-[24px] hidden">close</span>
+    </button>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav
+    id="mobile-menu"
+    class="hidden md:hidden border-t border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-md"
+    aria-label="Mobile navigation"
+  >
+    <div class="flex flex-col gap-gutter-sm font-label text-label-lg">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class="mobile-nav-link py-gutter-sm px-gutter-sm text-light-on-surface hover:bg-light-surface-container hover:text-light-primary rounded-sm transition-colors"
+        >
+          {link.label}
+        </a>
+      ))}
+      <a
+        href="#contact"
+        class="mobile-nav-link mt-gutter-xs py-gutter-sm px-gutter-md text-center bg-light-primary text-light-on-primary rounded-sm hover:bg-light-primary-container transition-colors"
+      >
+        Contact
+      </a>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('menu-icon-open');
+  const iconClose = document.getElementById('menu-icon-close');
+  const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+  function toggleMenu(forceClose = false) {
+    if (!btn || !menu || !iconOpen || !iconClose) return;
+    const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+    const nextState = forceClose ? false : !isExpanded;
+
+    btn.setAttribute('aria-expanded', String(nextState));
+    menu.classList.toggle('hidden', !nextState);
+    iconOpen.classList.toggle('hidden', nextState);
+    iconClose.classList.toggle('hidden', !nextState);
+  }
+
+  btn?.addEventListener('click', () => toggleMenu());
+  mobileLinks.forEach((link) => {
+    link.addEventListener('click', () => toggleMenu(true));
+  });
+</script>
